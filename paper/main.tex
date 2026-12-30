@@ -1,0 +1,400 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage[textwidth=154mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{microtype}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+
+\definecolor{navy}{HTML}{174A82}
+\definecolor{pine}{HTML}{006051}
+\definecolor{wine}{HTML}{78283A}
+
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=pine,urlcolor=wine,
+  pdftitle={When Do Standard and Maximal Quantum Divergences Agree?},
+  pdfauthor={Samuil Petkov}]{hyperref}
+\emergencystretch=2em
+\clubpenalty=8000
+\widowpenalty=8000
+\displaywidowpenalty=8000
+\raggedbottom
+
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{S. Petkov}}
+\fancyhead[R]{\small\textit{Strict Comparison of Quantum Divergences}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\dd}{\mathrm{d}}
+\allowdisplaybreaks[2]
+\setlength{\parskip}{1pt}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries When Do Standard and Maximal\\Quantum Divergences Agree?\par}
+\vspace{7pt}
+{\large Samuil Petkov\par}
+\vspace{2pt}
+{\small \'Ecole normale sup\'erieure, Universit\'e PSL, Paris, France\par}
+{\small\href{mailto:samuil.petkov@ens.psl.eu}{\texttt{samuil.petkov@ens.psl.eu}}\par}
+\vspace{3pt}
+{\small 30 December 2026\par}
+\end{center}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\nn}[2]{\left\lVert #1\right\rVert_{#2}}
+\newcommand{\K}{K_\lambda}
+\newcommand{\Kh}{\widehat K_\lambda}
+\newcommand{\gap}{G_\lambda}
+\begin{abstract}
+The standard and maximal quantum divergences agree on commuting
+states. We characterize equality for a continuous operator convex
+function on $[0,\infty)$. In finite
+dimension, if both values are finite and the states do not commute, equality
+holds exactly for polynomials of degree at most two. The proof expresses
+the difference for a single rational function as a sum of squares. This
+removes the restriction on the number of points in the support of the representing measure in the
+strict comparison theorem of Hiai and Mosonyi.
+\end{abstract}
+\noindent{\small\textit{2020 Mathematics Subject Classification.} Primary 81P45. Secondary 15A60.}
+
+\section{The equality question}
+For probability distributions $p$ and $q$ with $q_i>0$, a classical
+$f$-divergence averages a function of the likelihood ratio against $q$
+\cite{PetzIntro}. The result is $\sum_i q_i f(p_i/q_i)$. A quantum state
+is a positive semidefinite matrix of trace one. If two states commute,
+their common eigenbasis gives two lists of probabilities to which we can
+apply this formula. For states with no common eigenbasis, there are several
+ways to extend the comparison. Two of them will concern us here.
+
+Let $\rho$ and $\sigma$ be positive semidefinite matrices on a finite-dimensional
+complex space. We allow arbitrary traces. The support of a matrix is the
+orthogonal complement of its kernel. Suppose first that
+$\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$. We restrict
+both matrices to the support of $\sigma$, where it is invertible.
+Choose orthonormal eigenbases with $\rho u_i=p_i u_i$ and $\sigma v_j=q_j v_j$.
+
+\paragraph{The standard divergence.}
+Each eigenvector of $\sigma$ can contribute to several eigenvectors of
+$\rho$, with weights given by squared overlaps. This gives the standard
+divergence of Petz \cite{Petz,HM},
+\[
+ S_f(\rho\Vert\sigma)=\sum_{i,j}q_j f(p_i/q_j)
+                               |\langle u_i,v_j\rangle|^2 .
+\]
+For states, $p_i|\langle u_i,v_j\rangle|^2$ and
+$q_j|\langle u_i,v_j\rangle|^2$ form two classical probability distributions
+on pairs $(i,j)$. These are the Nussbaum--Szko{\l}a distributions
+\cite{NS,AJ}. Their classical divergence is precisely the sum above.
+We omit pairs with zero overlap and keep the terms with $p_i=0$
+whenever the overlap is nonzero.
+
+\paragraph{The maximal divergence.}
+Alternatively, one can form a matrix analogue of the likelihood ratio first.
+Set $A=\sigma^{-1/2}\rho\sigma^{-1/2}$ and apply $f$ to its eigenvalues.
+The maximal divergence of Matsumoto \cite{Mat} is
+\[
+ \widehat S_f(\rho\Vert\sigma)=\Tr\bigl[\sigma f(A)\bigr].
+\]
+Equivalently, it is the trace of the matrix
+$\sigma^{1/2}f(A)\sigma^{1/2}$, called the perspective of $f$ \cite{EH}.
+When the matrices commute the two calculations agree. What does equality
+tell us in the other direction?
+
+\newpage
+\subsection*{One pair of states}
+Consider
+\[
+ \rho=\begin{pmatrix}1&0\\0&0\end{pmatrix},\qquad
+ \sigma=\begin{pmatrix}1/2&1/4\\1/4&1/2\end{pmatrix}.
+\]
+They do not commute. For $f(x)=(x-1)^2$, both divergences equal
+$\Tr(\rho^2\sigma^{-1})-1=5/3$. Now divide the quadratic by
+$(x+1)/2$. The new function is $f_{1/2}(x)=2(x-1)^2/(x+1)$.
+The eigenvalues of $\sigma$ are $3/4$ and $1/4$, and each squared overlap
+is $1/2$. Consequently
+\[
+ S_{f_{1/2}}=1+\frac{1}{28}+\frac{9}{20}=\frac{52}{35},\qquad
+ \widehat S_{f_{1/2}}=\frac{20}{11}.
+\]
+To see the second value directly, write $M=(\rho+\sigma)/2$.
+Section~\ref{s:gap} gives $\widehat S_{f_{1/2}}=\Tr[M^{-1}(\rho-\sigma)^2]$.
+Here $(\rho-\sigma)^2=5\one/16$, $\Tr M=1$ and $\det M=11/64$.
+The change of denominator has exposed a difference that the quadratic missed.
+
+\subsection*{The function class and the result}
+A function is operator convex if the convexity inequality holds for
+Hermitian matrices of all sizes with spectra in its domain. The order is
+$A\le B$ when $B-A$ is positive semidefinite \cite{Jensen}.
+For $0<\lambda<1$ put
+\[
+ f_\lambda(x)=\frac{(x-1)^2}{(1-\lambda)x+\lambda}.
+\]
+We use the following representation for $x\ge 0$.
+\begin{equation}\label{e:rep}
+ f(x)=c_0+c_1x+c_2(x-1)^2+
+         \int_{(0,1)}f_\lambda(x)\,\dd\nu(\lambda).
+\end{equation}
+The coefficients are real, the measure $\nu$ is positive and the integral
+is finite at every $x\ge0$. This includes every continuous operator convex
+function on $[0,\infty)$ by the classical integral representation
+\cite[Eq.~(2.2)]{HM}. For a related representation at zero see
+\cite[Theorem~8.1]{HMPB}.
+
+For clarity, write $\eta$ for the measure denoted by $\lambda$ in
+\cite[Eq.~(2.2)]{HM}. In its integral the denominator is $x+t$.
+Set $\lambda=t/(1+t)$ and take $\nu$ to be the image of
+$(1+t)^{-1}\dd\eta(t)$ under this change of variable. Continuity at zero
+gives $\int t^{-1}\dd\eta(t)<\infty$ \cite[p.~8]{HM}. Thus there is no atom
+at $t=0$, and the integral in \eqref{e:rep} at $x=0$ equals this same
+finite quantity.
+
+\begin{theorem}\label{t:eq}
+Assume \eqref{e:rep} and $\operatorname{supp}\rho\subseteq
+\operatorname{supp}\sigma$. Then $S_f\le\widehat S_f$. Equality holds
+if and only if $\rho$ and $\sigma$ commute or $f$ is a polynomial of
+degree at most two on $[0,\infty)$.
+\end{theorem}
+
+Hiai and Mosonyi \cite[Theorem~4.3]{HM} proved strict comparison for
+noncommuting pairs under a lower bound on the number of points supporting
+the representing measure. They asked whether this bound was needed and
+removed it for qubits \cite[Proposition~4.7]{HM}. See also Bluhm and Capel
+\cite[Remark~3.25]{BC}. The order relation extends to von Neumann algebras
+\cite[Theorem~6.4]{VM}. Here we show why one interior kernel suffices for
+strictness in every finite dimension.
+\newpage
+\section{An exact gap for one kernel}\label{s:gap}
+
+The rational function $f_\lambda$ will be our basic kernel. Its denominator
+has a different meaning in each divergence. The standard formula divides
+by a weighted average of two eigenvalues. In the maximal formula we invert
+a weighted average of the two matrices. To compare these operations we
+express both answers in the same pair of bases.
+
+We allow arbitrary supports and work on the support of $\rho+\sigma$. Fix $0<\lambda<1$ and put
+\[
+ a=1-\lambda,\quad M=a\rho+\lambda\sigma,\quad D=\rho-\sigma,\quad
+ W=M^{-1},\quad L=WD,\quad H=L-L^* .
+\]
+In this section $B_{ij}$ means $\langle u_i,Bv_j\rangle$ for any matrix $B$. In particular $(L^*)_{ij}$ is an entry of the adjoint taken in these two bases.
+
+For $f_\lambda$ write the standard and maximal divergences as $\K,\Kh$. Using the convention of \cite{Salazar} for the standard kernel, we get
+\[
+ \K=\sum_{i,j}\frac{|D_{ij}|^2}{ap_i+\lambda q_j},
+ \qquad \Kh=\Tr(DWD).
+\]
+A term with zero denominator contributes zero. The first formula follows from $D_{ij}=(p_i-q_j)\langle u_i,v_j\rangle$ \cite{NS,AJ}. For $\sigma>0$ the second follows by factoring $M$ through $\sigma^{1/2}$. The formulas extend to singular matrices by adding $\epsilon\one$ to both matrices and taking $\epsilon\downarrow0$, as in \cite[Definition~3.21 and Proposition~3.22]{HM}. In this limit $M$ stays invertible on the chosen space and entries with $p_i=q_j=0$ vanish throughout.
+
+\begin{lemma}\label{l:gap}
+With the same convention at zero,
+\begin{equation}\label{e:gap}
+ \boxed{\displaystyle \gap:=\Kh-\K
+ =a\lambda\sum_{i,j}\frac{p_iq_j}{ap_i+\lambda q_j}\,|H_{ij}|^2.}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We have $ML=L^*M=D$ and $DL=L^*D=DWD$. Since $\rho=M+\lambda D$ and $\sigma=M-aD$, we have $\rho L=L^*\rho$ and $\sigma L=L^*\sigma$. Hence $D=a\rho L+\lambda L^*\sigma$. In the mixed bases,
+\[
+ D_{ij}=ap_iL_{ij}+\lambda q_j(L^*)_{ij},\quad
+ \Kh=\Tr(L^*ML)=\sum_{i,j}\left(ap_i|L_{ij}|^2+\lambda q_j|(L^*)_{ij}|^2\right).
+\]
+The subtraction now involves only scalars. For $r,t\ge0$ with $r+t>0$,
+\[
+ r|z|^2+t|w|^2-\frac{|rz+tw|^2}{r+t}
+   =\frac{rt}{r+t}|z-w|^2.
+\]
+Use $r=ap_i$, $t=\lambda q_j$, $z=L_{ij}$ and $w=(L^*)_{ij}$.
+The term with $r=t=0$ vanishes. Summing gives \eqref{e:gap}.
+\end{proof}
+
+\subsection*{When does the variance vanish?}
+When both states are invertible, all the weights in \eqref{e:gap} are
+positive and a zero gap forces $H=0$ at once. If a state is singular, some
+entries are invisible in the sum. The following trace argument recovers
+them.
+
+If $\gap=0$, then every entry with $p_iq_j>0$ has $H_{ij}=0$. Equivalently $\rho H\sigma=0$. Since $H^*=-H$, we also have $\sigma H\rho=0$. Subtract to obtain
+\[
+ 0=\rho H\sigma-\sigma H\rho=DHM-MHD,
+ \qquad WDH=HDW .
+\]
+But $H=WD-DW$, and cyclicity of the trace gives
+\[
+ \Tr(H^*H)=-\Tr(H^2)=-\Tr(WDH-HDW)=0 .
+\]
+Thus $H=0$. As $MHM=DM-MD=\rho\sigma-\sigma\rho$, the two matrices commute. The converse follows directly from \eqref{e:gap}. 
+
+\newpage
+\section{Integrating the comparison}
+
+\begin{proof}[Proof of Theorem~\ref{t:eq}]
+Return to the support of $\sigma$. For $1,x,x^2$ the two formulas give
+the same answers, respectively $\Tr\sigma$, $\Tr\rho$ and
+$\Tr(\rho^2\sigma^{-1})$. For the last identity in the maximal formula,
+move the two outer factors $\sigma^{-1/2}$ around the trace.
+This proves equality for every polynomial of degree at most two.
+
+Substitute \eqref{e:rep} in the two finite spectral sums. Each kernel
+is integrable at every argument that occurs, so subtraction gives
+\[
+  \widehat S_f-S_f=\int_{(0,1)}\gap\,\dd\nu(\lambda).
+\]
+Section~2 gives nonnegativity. If the matrices do not commute, every
+integrand is strictly positive. If $f$ is not quadratic or affine,
+$\nu$ cannot be the zero measure. Thus the integral is strictly positive.
+\end{proof}
+
+\subsection*{Allowing arbitrary supports}
+Work on the support of $\rho+\sigma$. For $\epsilon>0$ add
+$\epsilon\one$ to each matrix. Assume the corresponding standard and
+maximal divergences converge to finite values $S_f,\widehat S_f$ along
+a common positive sequence $\epsilon_n\to0$. For operator convex $f$ these are the finite values in \cite[Eqs.~(3.9) and (3.29)]{HM}.
+
+For a continuous operator convex function on $[0,\infty)$ these values
+are both finite precisely when the support inclusion holds or
+$\lim_{x\to\infty} f(x)/x$ is finite
+\cite[Corollary~3.4 and Proposition~3.29]{HM}. Thus, for example,
+the kernel $f_{1/2}$ admits arbitrary supports, whereas the quadratic
+$(x-1)^2$ needs the inclusion.
+
+\begin{theorem}\label{t:finite}
+For any $f$ satisfying \eqref{e:rep} with the stated finite limits, the same comparison and equality criterion hold,
+without any inclusion of supports.
+\end{theorem}
+\begin{proof}
+A common shift preserves commutation. For commuting pairs or polynomials
+of degree at most two the values agree at every step. Otherwise
+$\nu\ne0$. Let $G_{\lambda,n}$ denote the regularized kernel gap.
+Strictness at each $n$ alone would say little about the limit. What
+matters is that for every fixed $0<\lambda<1$,
+$G_{\lambda,n}\to\gap>0$. Indeed the standard formula adds $\epsilon_n$
+to each denominator and leaves the numerator unchanged. The maximal
+formula uses $(M+\epsilon_n\one)^{-1}$, which tends to $M^{-1}$ on the
+chosen space. Fatou's lemma now gives
+\[
+ \widehat S_f-S_f
+ =\lim_n\int G_{\lambda,n}\,\dd\nu(\lambda)
+ \ge\int\gap\,\dd\nu(\lambda)>0 .
+\]
+Finiteness is needed to subtract the limits.
+\end{proof}
+
+\paragraph{Why compare the kernels directly?}
+For density matrices with $\sigma>0$ and operator convex $f$, another proof of the order
+relation prepares the states from a classical pair attaining the maximal divergence \cite{Lanier} and
+applies monotonicity \cite{HP}. The equality question then concerns a
+channel and the states it preserves \cite{HME}. In the direct argument,
+one weighted variance already detects commutation, even when the measure
+in \eqref{e:rep} consists of a single atom.
+
+\newpage
+\small
+\begin{thebibliography}{99}\raggedright\setlength{\itemsep}{5pt}
+\bibitem{PetzIntro} D.~Petz, \href{https://arxiv.org/abs/0909.3647}{From $f$-divergence to quantum quasi-entropies and their use}, arXiv:0909.3647.
+\bibitem{Petz} D.~Petz, \href{https://doi.org/10.1016/0034-4877(86)90067-4}{Quasi-entropies for finite quantum systems}, \textit{Rep. Math. Phys.} \textbf{23} (1986), 57--65.
+\bibitem{HM} F.~Hiai and M.~Mosonyi, \href{https://arxiv.org/abs/1604.03089}{Different quantum $f$-divergences and the reversibility of quantum operations}, \textit{Rev. Math. Phys.} \textbf{29} (2017), 1750023.
+\bibitem{NS} M.~Nussbaum and A.~Szko{\l}a, \href{https://arxiv.org/abs/quant-ph/0607216}{The Chernoff lower bound for symmetric quantum hypothesis testing}, \textit{Ann. Statist.} \textbf{37} (2009), 1040--1057.
+\bibitem{AJ} G.~Androulakis and T.~C.~John, \href{https://arxiv.org/abs/2308.02929}{Quantum $f$-divergences via Nussbaum--Szko{\l}a distributions and applications to $f$-divergence inequalities}, arXiv:2308.02929, Theorem 3.8.
+\bibitem{Mat} K.~Matsumoto, \href{https://arxiv.org/abs/1311.4722}{A new quantum version of $f$-divergence}, arXiv:1311.4722.
+\bibitem{EH} E.~Effros and F.~Hansen, \href{https://arxiv.org/abs/1309.7701}{Non-commutative perspectives}, \textit{Ann. Funct. Anal.} \textbf{5} (2014), 74--79.
+\bibitem{Jensen} F.~Hansen and G.~K.~Pedersen, \href{https://arxiv.org/abs/math/0204049}{Jensen's operator inequality}, \textit{Bull. London Math. Soc.} \textbf{35} (2003), 553--564.
+\bibitem{HMPB} F.~Hiai, M.~Mosonyi, D.~Petz and C.~B\'eny, \href{https://arxiv.org/abs/1008.2529}{Quantum $f$-divergences and error correction}, arXiv:1008.2529.
+\bibitem{BC} A.~Bluhm and A.~Capel, \href{https://arxiv.org/abs/1904.10768}{A strengthened data processing inequality for the Belavkin--Staszewski relative entropy}, arXiv:1904.10768, Remark~3.25.
+\bibitem{VM} F.~Hiai, \href{https://arxiv.org/abs/1807.03118}{Quantum $f$-divergences in von Neumann algebras II. Maximal $f$-divergences}, arXiv:1807.03118.
+\bibitem{Salazar} D.~S.~P.~Salazar, \href{https://arxiv.org/abs/2511.10817}{Universal thermodynamic uncertainty relation for quantum $f$-divergences}, arXiv:2511.10817.
+\bibitem{Lanier} D.~Lanier, J.~B\'eguinot and O.~Rioul, \href{https://arxiv.org/abs/2501.14340}{From classical to quantum: explicit classical distributions achieving maximal quantum $f$-divergence}, arXiv:2501.14340, Eqs.~(7)--(12).
+\bibitem{HP} F.~Hiai and D.~Petz, \href{https://ems.press/journals/prims/articles/11477}{From quasi-entropy to various quantum information quantities}, \textit{Publ. RIMS Kyoto Univ.} \textbf{48} (2012), 525--542.
+\bibitem{HME} F.~Hiai, \href{https://arxiv.org/abs/2304.04361}{Equality cases in monotonicity of quasi-entropies, Lieb's concavity and Ando's convexity}, arXiv:2304.04361.
+\end{thebibliography}
+\newpage
+\normalsize
+\appendix
+\section{The statement checked in Lean}
+
+On the support of $\sigma$, the Lean proof computes the maximal
+divergence in a basis in which $\sigma$ becomes the identity by
+congruence. Choose an invertible $B$ and numbers $r_k\ge0$ such that
+\[
+  \sigma=BB^*,\qquad \rho=B\,\diag(r_k)\,B^* .
+\]
+For example, diagonalize $\sigma^{-1/2}\rho\sigma^{-1/2}$ with
+a unitary matrix $U$ and take $B=\sigma^{1/2}U$.
+Conversely, for any such factorization $\sigma^{-1/2}B$ is unitary.
+Thus the maximal divergence is
+\[
+  \widehat S_f=\Tr(B\,\diag(f(r_k))\,B^*)
+              =\sum_k (B^*B)_{kk} f(r_k).
+\]
+This change of basis does not require the two original matrices to
+commute. The columns of $B$ need not be orthogonal.
+
+\paragraph{The scalar input.}
+The formal statement takes a real function on the half line in the form
+\[
+ f(x)=c_0+c_1x+c_2(x-1)^2+
+       \int_{(0,1)}\frac{(x-1)^2}{(1-b)x+b}\,\dd\mu(b).
+\]
+The measure is positive, and the integral is finite for every $x\ge0$.
+The coefficient $c_2$ may have either sign.
+
+\paragraph{The two spectral sums.}
+Both lists of weights have mass $\Tr\sigma$ and first moment $\Tr\rho$.
+They also have the same second moment, $\Tr(\rho^2\sigma^{-1})$.
+In the formal proof the quadratic calculation uses the endpoint $b=1$.
+For a noncommuting pair Section~2 gives a positive gap for every
+$0<b<1$. Its integral is positive as soon as $\mu$ is nonzero.
+
+\paragraph{Scope of the check.}
+The theorem \texttt{standard\_maximal} in \texttt{HMTheorem.lean}
+uses the two definitions in Section~1 on the support of $\sigma$.
+It assumes $\ker\sigma\subseteq\ker\rho$ and identifies the
+second spectral sum with the trace formula on that support.
+For a single kernel, \texttt{joint\_support\_iff} in
+\texttt{HMRestriction.lean} proves the equality criterion on the support
+of $\rho+\sigma$ without any inclusion assumption.
+
+\paragraph{Arbitrary supports.}
+The theorem \texttt{arbitrary\_finite} in \texttt{HMRegular.lean}
+uses the support of $\rho+\sigma$. It assumes that the two regularized
+divergences have finite limits along a common sequence $\epsilon_n\to0^+$
+and proves the equality criterion for those limits. To see why no continuous
+choice of eigenvectors is needed, observe that the equation
+\[
+ a\rho X+\lambda X\sigma+\epsilon X=\rho-\sigma
+\]
+has a unique solution for $\epsilon>0$. In the two spectral bases each entry
+of $X$ is $D_{ij}/(ap_i+\lambda q_j+\epsilon)$. Evaluating
+$\Tr(XD^*)$ before and after the shift shows that the standard kernel
+can only decrease under regularization. The maximal kernel converges by
+continuity of the inverse on the joint support. Thus a positive gap for a
+fixed kernel stays bounded away from zero, as required for Fatou's lemma.
+
+The file \texttt{HMFrom22.lean} also derives both results from the
+positive-argument formula of Hiai and Mosonyi \cite[Eq.~(2.2)]{HM},
+its weighted integrability condition and continuity at zero. Lean verifies
+the change of measure and the passage to the endpoint. We use the
+classical representation theorem as cited in Section~1. Throughout
+Theorem~\ref{t:finite} both limits are finite.
+
+\paragraph{Lean proofs and examples.} \href{https://github.com/SamPetkov/quantum-divergence-equality}{\texttt{github.com/SamPetkov/quantum-divergence-equality}}.
+
+\paragraph{AI assistance.}
+AI systems assisted with the mathematical arguments, the search for prior
+work, the Lean proofs and the preparation of this manuscript.
+\end{document}

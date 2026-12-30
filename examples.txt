@@ -1,0 +1,2 @@
+lambda = 1, standard = 5/3, maximal = 5/3, gap = 0
+lambda = 1/2, standard = 52/35, maximal = 20/11, gap = 128/385
