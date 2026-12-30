@@ -2,7 +2,7 @@
 
 Samuil Petkov · École normale supérieure, Université PSL · 30 December 2026
 
-[Paper, 6 pages](paper/main.pdf) · [LaTeX](paper/main.tex) · [Guide to the Lean proofs](proof/README.md) · [References](SOURCES.md)
+[Hexagon 2612.12607v1](https://hexagonmath.org/2612.12607v1) · [Paper, 6 pages](paper/main.pdf) · [LaTeX](paper/main.tex) · [Guide to the Lean proofs](proof/README.md) · [References](SOURCES.md)
 
 For commuting quantum states we can measure a classical divergence in a common eigenbasis. The standard and maximal quantum extensions then give the same answer. When else can that happen?
 
